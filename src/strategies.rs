@@ -1,5 +1,5 @@
 use anyhow::{anyhow, Result};
-use rand::seq::SliceRandom;
+use rand::seq::IndexedRandom;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
@@ -28,11 +28,11 @@ pub fn load_edition(edition: u8) -> Result<Edition> {
 }
 
 pub fn random_strategy(edition: &Edition) -> &str {
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     edition
         .strategies
         .choose(&mut rng)
-        .map(|s| s.as_str())
+        .map(String::as_str)
         .unwrap_or("Trust in the you of now")
 }
 
